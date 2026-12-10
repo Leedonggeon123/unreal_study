@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>언리얼 엔진 5 공부 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#0B0D12;--card:#151924;--line:#262B3A;--text:#E8EAF0;--sub:#A0A6B8;--blue:#4DA3FF;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:20px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--sub)}
+.links a:hover{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.hero{grid-column:span 2;padding:44px;display:flex;flex-direction:column;gap:16px}
+.ver{color:var(--blue);font-family:'Space Grotesk',sans-serif;font-size:14px}
+h1{margin:0;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.15}
+.hero p{margin:0;color:var(--sub);font-size:17px;max-width:34em}
+.btn{align-self:flex-start;background:var(--blue);color:#0B0D12;padding:14px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.progress{background:var(--orange);color:#1A0E05;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.progress strong{font-family:'Space Grotesk',sans-serif;font-size:76px;line-height:1}
+.bar{height:10px;background:rgba(0,0,0,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#1A0E05}
+h2{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--sub)}
+.parts{grid-column:1/-1}
+.parts ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.parts li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#1D2230;text-decoration:none;min-height:56px}
+.parts li a:hover{background:#252B3B}
+.num{font-family:'Space Grotesk',sans-serif;color:var(--sub);font-size:13px;display:block}
+.tag{font-size:13px;white-space:nowrap;padding:3px 10px;border-radius:99px}
+.done{background:rgba(77,163,255,.15);color:var(--blue)}
+.todo{color:var(--sub)}
+footer{color:var(--sub);font-size:14px;text-align:center;margin-top:12px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.hero{grid-column:auto;padding:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">UNREAL_STUDY</a>
+    <div class="links">
+      <a href="#parts">파트 목록</a>
+      <a href="https://github.com/Leedonggeon123/unreal_study">GitHub</a>
+    </div>
+  </nav>
+
+  <main class="grid">
+    <section class="card hero">
+      <span class="ver">UE 5.8.4로 실습</span>
+      <h1>언리얼 엔진 5<br>게임 만들기 공부 기록</h1>
+      <p>한빛미디어 《언리얼 엔진 5 마스터 클래스》(5.8 기준)를 따라가며 파트별로 정리한 실습 노트입니다.</p>
+      <a class="btn" href="#parts">파트 목록 보기</a>
+    </section>
+
+    <section class="card progress" aria-label="진행률">
+      <span><b>진행률</b></span>
+      <strong id="pct">0%</strong>
+      <div class="bar"><i id="bar"></i></div>
+      <span id="count"></span>
+    </section>
+
+    <section class="card">
+      <h2>최근 완료</h2>
+      <p id="latest"></p>
+    </section>
+    <section class="card">
+      <h2>실습 환경</h2>
+      <p>Unreal Engine 5.8.4 · 책 기준 버전 5.8.0</p>
+    </section>
+    <section class="card">
+      <h2>예제 코드</h2>
+      <p>블루프린트와 C++ 실습 결과는 GitHub 저장소에 올립니다.</p>
+    </section>
+
+    <section class="card parts" id="parts">
+      <h2>파트 목록</h2>
+      <ol id="list"></ol>
+    </section>
+  </main>
+
+  <footer>공부 자료 · 책 내용의 저작권은 저자와 출판사에 있습니다.</footer>
+</div>
+
+<script>
+// 파트 공부를 마치면 done: true 로 바꾸고, title·link를 채우세요.
+const parts = [
+  { title: "언리얼 엔진 소개와 설치", done: true, link: "" },
+  { title: "블루프린트와 C++ 게임 프로그래밍", done: true, link: "" },
+];
+for (let i = parts.length; i < 17; i++) parts.push({ title: "", done: false, link: "" });
+
+const doneCount = parts.filter(p => p.done).length;
+const pct = Math.round(doneCount / parts.length * 100);
+document.getElementById("pct").textContent = pct + "%";
+document.getElementById("bar").style.width = pct + "%";
+document.getElementById("count").textContent = `${doneCount} / ${parts.length} 파트 완료`;
+
+const last = [...parts].map((p, i) => ({ ...p, i })).filter(p => p.done).pop();
+document.getElementById("latest").textContent = last ? `파트 ${last.i} · ${last.title}` : "아직 없음";
+
+document.getElementById("list").innerHTML = parts.map((p, i) => `
+  <li><a href="${p.link || "#parts"}">
+    <span><span class="num">PART ${String(i).padStart(2, "0")}</span>${p.title || "공부 예정"}</span>
+    <span class="tag ${p.done ? "done" : "todo"}">${p.done ? "완료" : "예정"}</span>
+  </a></li>`).join("");
+</script>
+</body>
+</html>
