@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PART 0 언리얼 엔진 소개와 설치 · 언리얼 엔진 5 공부 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#0B0D12;--card:#151924;--line:#262B3A;--text:#E8EAF0;--sub:#A0A6B8;--blue:#4DA3FF;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.75}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--text)}
+.back{color:var(--sub);text-decoration:none;font-size:15px}
+.back:hover{color:var(--text)}
+.ver{color:var(--blue);font-family:'Space Grotesk',sans-serif;font-size:14px}
+h1{margin:6px 0 10px;font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.2}
+.lead{color:var(--sub);margin:0 0 24px}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px}
+.toc a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-decoration:none;color:var(--text);font-size:15px}
+.toc a:hover{border-color:var(--blue)}
+h2{margin:48px 0 6px;font-size:26px;font-weight:900;padding-top:8px}
+h2 .cn{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--orange);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+h3{margin:30px 0 8px;font-size:19px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+code,kbd{font-family:'Space Grotesk','Noto Sans KR',monospace;background:#1D2230;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.92em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#1D2230;color:var(--sub);font-weight:700;font-size:14px}
+tr:last-child td{border-bottom:0}
+.note{border-left:3px solid var(--orange);background:rgba(255,138,61,.08);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;color:#F3D9C4;font-size:15px}
+.tbl-wrap{overflow-x:auto}
+footer{color:var(--sub);font-size:14px;text-align:center;margin-top:56px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="../">UNREAL_STUDY</a><a class="back" href="../#parts">← 챕터 목록</a></nav>
+
+  <span class="ver">PART 0 · UE 5.8.4로 실습</span>
+  <h1>언리얼 엔진 소개와 설치</h1>
+  <p class="lead">책의 파트 0(챕터 1~3)을 공부하며 정리한 노트입니다. 언리얼이 어떤 도구인지, 어떻게 설치하는지, 에디터를 처음 열면 무엇을 알아야 하는지를 다룹니다.</p>
+  <div class="toc">
+    <a href="#ch1">챕터 1 · 언리얼 엔진의 이해</a>
+    <a href="#ch2">챕터 2 · 언리얼 엔진 설치</a>
+    <a href="#ch3">챕터 3 · 에디터 실행과 기본 조작</a>
+  </div>
+
+  <h2 id="ch1"><span class="cn">CHAPTER 1</span>언리얼 엔진의 이해</h2>
+  <p>언리얼 엔진(Unreal Engine)은 에픽게임즈가 만든 <b>실시간 3D 엔진</b>입니다. 게임뿐 아니라 영화, 방송, 건축, 방위 산업 같은 분야에서도 쓰입니다. 블루프린트(비주얼 스크립팅), 머티리얼 에디터, 시퀀서, 나이아가라 같은 <b>비주얼 기반 도구</b>가 있어서 아트·기획 담당자도 코드를 몰라도 연출과 효과를 직접 적용하고 결과를 바로 확인할 수 있습니다.</p>
+
+  <h3>1-1 언리얼 엔진의 역사</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>버전</th><th>연도</th><th>핵심 내용</th></tr>
+    <tr><td>UE1</td><td>1998</td><td>게임 〈언리얼〉. 동적 조명과 컬러 라이팅을 소프트웨어 렌더링으로 구현한 3D FPS</td></tr>
+    <tr><td>UE2</td><td>2002</td><td>〈언리얼 토너먼트 2003〉에서 검증. DirectX 8 지원, PC·Mac·Linux·XBOX·PS2에서 구동</td></tr>
+    <tr><td>UE2X</td><td>2002</td><td>UE2를 XBOX에 맞게 최적화. 〈언리얼 챔피언십 2〉용, 이후 개발 중단</td></tr>
+    <tr><td>UE2.5</td><td>2004</td><td>UE2의 후기 개선판. 〈언리얼 토너먼트 2004〉에서 검증</td></tr>
+    <tr><td>UE3</td><td>2004</td><td>〈기어스 오브 워〉 시리즈, 〈언리얼 토너먼트 3〉. 노드 기반 머티리얼과 노멀 맵 파이프라인으로 셰이더 프로그래밍 시대를 열었고 PS3·XBOX 360 세대의 주류 엔진</td></tr>
+    <tr><td>UE4</td><td>2014</td><td>현대 언리얼 아키텍처의 토대. 자체 스크립트 UnrealScript를 없애고 <b>네이티브 C++</b> 도입, 클래스 기본 객체(CDO)와 UHT 기반 리플렉션 시스템 정착, 키즈멧 대신 <b>블루프린트</b>, 물리 기반 렌더링(PBR) 전면 채택. 〈포트나이트〉(이후 UE5로 업그레이드)</td></tr>
+    <tr><td>UE5</td><td>2022</td><td><b>나나이트</b>와 <b>루멘</b>으로 영화 수준의 지오메트리와 동적 글로벌 일루미네이션을 실시간 구현. 얼리 액세스 쇼케이스 〈에인션트의 협곡〉</td></tr>
+    <tr><td>UE6</td><td>출시 예정</td><td>UE5와 언리얼 에디터 포 포트나이트(UEFN)를 하나의 제품으로 통합하는 방향. 책 기준으로 에픽게임즈는 2027년 말 얼리 액세스 공개를 목표로 함</td></tr>
+  </table></div>
+
+  <h3>1-2 언리얼 엔진의 국내 도입 사례와 의의</h3>
+  <p>예전에는 국내 대형 게임사와 국가 과제에서도 자체 3D 게임 엔진을 만드는 데 큰 연구개발비를 썼습니다. 유니티와 언리얼이 대중화되면서 회사마다 따로 만들던 엔진과 도구가 상용 엔진 중심으로 재편되었습니다.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>엔진</th><th>국내 사례 (책에 나온 것)</th></tr>
+    <tr><td>UE2 / UE2.5</td><td>〈리니지 II〉(엔씨소프트), 〈랜드매스〉(웨이포인트, UE2.5)</td></tr>
+    <tr><td>UE3</td><td>〈블레이드 &amp; 소울〉(엔씨소프트), 〈테라〉(블루홀스튜디오)</td></tr>
+    <tr><td>UE4</td><td>〈PUBG: 배틀그라운드〉(크래프톤), 〈스텔라 블레이드〉(시프트업)</td></tr>
+    <tr><td>UE5</td><td>〈나이트 크로우〉(매드엔진), 〈아이온 2〉(엔씨소프트)</td></tr>
+  </table></div>
+  <p>정리하면 언리얼 엔진은 국내 게임 산업이 기술적으로 도약하는 데 핵심 제작 기반이었습니다. 자체 엔진 개발 부담을 덜어 주고, 세계 시장에 맞는 비주얼과 완성도를 낼 수 있게 해 줬습니다. 다만 <b>개발비 증가, 최적화 부담, 엔진 의존도 확대</b>는 풀어야 할 과제로 남아 있습니다.</p>
+
+  <h2 id="ch2"><span class="cn">CHAPTER 2</span>언리얼 엔진 설치</h2>
+  <p>에픽게임즈 런처로 엔진을 설치합니다. 책 기준 버전은 5.8.0이고, 이 노트의 실습은 5.8.4로 진행합니다.</p>
+  <ol>
+    <li>에픽게임즈 스토어(store.epicgames.com)에 접속합니다. 계정이 없으면 새로 만들고, 오른쪽 상단 <b>다운로드</b>로 에픽게임즈 런처를 받습니다.</li>
+    <li>런처를 실행하고 왼쪽 메뉴에서 <b>언리얼 엔진</b> → <b>라이브러리</b> 탭 오른쪽 상단의 <b>엔진 설치</b>를 눌러 시작합니다.</li>
+    <li>최신 엔진 버전(책에서는 5.8.0)이 자동으로 선택됩니다. <b>설치</b>를 누릅니다.</li>
+    <li>언리얼 엔진 최종 사용자 라이선스 계약을 확인하고, 동의 항목에 체크한 뒤 <b>수락</b>합니다. 한 번 동의하면 이후 엔진을 설치할 때는 이 화면이 나타나지 않을 수 있습니다.</li>
+    <li>설치할 위치를 고른 뒤 <b>설치</b>를 누릅니다.</li>
+    <li>설치가 진행되면 엔진 타일에 진행 상황이 표시됩니다.</li>
+    <li>다른 버전도 같이 설치하고 싶으면 엔진 버전 오른쪽의 <b>+</b> 버튼을 누릅니다.</li>
+    <li>새 엔진 버전을 설치할 수 있는 타일이 생깁니다.</li>
+    <li>타일의 버전 번호 드롭다운을 눌러 원하는 버전(예: 5.7.4)을 고른 뒤 <b>설치</b>를 누릅니다.</li>
+    <li>설치가 끝나면 <b>설치</b> 버튼이 <b>실행</b>으로 바뀝니다. 실행을 눌러 에디터를 시작합니다.</li>
+  </ol>
+  <h3>C++ 개발 환경 (Visual Studio)</h3>
+  <p>C++ 프로젝트를 개발하려면 Visual Studio가 필요합니다. 마이크로소프트 사이트에서 설치 관리자를 받아 <b>워크로드</b> 탭에서 <b>C++를 사용한 게임 개발</b>을 선택하고, 오른쪽의 설치 세부 정보에서 Unreal Engine용 구성 요소(Visual Studio Tools for Unreal Engine)가 체크되어 있는지 확인한 뒤 설치합니다.</p>
+  <div class="note">이 부분은 사진이 비스듬하고 작아서 글자를 정확히 읽지 못했습니다. 위 내용은 읽은 범위만 정리한 것이고, 선택해야 하는 세부 항목은 책의 해당 페이지(34쪽 부근)에서 한 번 더 확인하세요.</div>
+
+  <h2 id="ch3"><span class="cn">CHAPTER 3</span>에디터 실행과 기본 조작</h2>
+  <h3>새 프로젝트 만들기</h3>
+  <ol>
+    <li>에디터를 처음 실행하면 언리얼 엔진 소개와 튜토리얼이 나옵니다. 한 번씩 둘러보면 좋습니다.</li>
+    <li>화면 왼쪽 상단의 <b>새 프로젝트</b>를 클릭합니다.</li>
+    <li>템플릿 가운데 <b>게임</b> 카테고리의 <b>기본</b> 템플릿을 고릅니다. 프로젝트 타입은 블루프린트로 하고, 프로젝트 이름에는 <code>basictest</code>를 입력한 뒤 <b>생성</b>을 누릅니다. 블루프린트 프로젝트로 시작해도 나중에 C++ 프로젝트로 바꿀 수 있습니다.</li>
+    <li>기본 템플릿으로 프로젝트를 만들면 하늘과 지형이 있는 첫 화면이 나타납니다.</li>
+    <li>자주 쓰는 <b>콘텐츠 드로어</b>(<kbd>Ctrl</kbd>+<kbd>Space</kbd>)는 임시 창으로 열립니다.</li>
+    <li>오른쪽 상단의 <b>레이아웃에 고정</b>을 누르면 콘텐츠 브라우저가 닫히지 않고 기본 화면에 고정됩니다.</li>
+  </ol>
+
+  <h3>에디터 화면 구성</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>#</th><th>창 이름</th><th>역할</th></tr>
+    <tr><td>1</td><td>메인 메뉴</td><td>저장, 새 레벨 생성 같은 에디터의 주요 기능</td></tr>
+    <tr><td>2</td><td>메인 툴바</td><td>개발할 때 자주 쓰는 기능 모음</td></tr>
+    <tr><td>3</td><td>레벨 뷰포트</td><td>게임의 무대가 되는 화면. 레벨에 오브젝트(액터)를 배치하거나 편집</td></tr>
+    <tr><td>4</td><td>아웃라이너</td><td>현재 레벨에 배치된 모든 오브젝트(액터)를 표시</td></tr>
+    <tr><td>5</td><td>콘텐츠 브라우저</td><td>프로젝트에서 사용하는 모든 리소스(애셋)를 관리</td></tr>
+    <tr><td>6</td><td>디테일 패널</td><td>선택한 액터의 속성을 표시하고 수정</td></tr>
+  </table></div>
+
+  <div class="card">
+    <p><b>레벨(Level)</b>: 게임의 무대. 유니티의 씬(Scene)과 같은 개념입니다.</p>
+    <p><b>액터(Actor)</b>: 레벨에 배치할 수 있는 오브젝트 전부(카메라, 라이트, 건물, 이벤트 등).</p>
+    <p style="margin:0"><b>애셋(Asset)</b>: 모델, 텍스처, 사운드, 블루프린트, 머티리얼 같은 리소스. 콘텐츠 브라우저에서 관리합니다.</p>
+  </div>
+
+  <h3>레벨 뷰포트 카메라 조작</h3>
+  <p>기본 카메라 조작은 FPS 게임과 비슷합니다. 뷰포트를 클릭해 활성화한 뒤 마우스 버튼을 누른 상태에서 키보드와 마우스를 조합합니다.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>조작</th><th>기능</th></tr>
+    <tr><td>오른쪽 마우스 버튼 + <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd></td><td>앞, 뒤, 왼쪽, 오른쪽으로 이동</td></tr>
+    <tr><td>오른쪽 마우스 버튼 + <kbd>Q</kbd> <kbd>E</kbd></td><td>아래, 위로 이동</td></tr>
+    <tr><td>오른쪽 마우스 버튼 + <kbd>Z</kbd> / <kbd>C</kbd></td><td>카메라 시야각을 넓히거나 좁힘(줌)</td></tr>
+    <tr><td>오른쪽 마우스 버튼 + 마우스 이동</td><td>제자리에서 카메라 회전</td></tr>
+    <tr><td>왼쪽 마우스 버튼 + 마우스 이동</td><td>카메라를 앞뒤로 이동하고 좌우로 회전</td></tr>
+    <tr><td>휠 버튼 + 마우스 이동</td><td>카메라를 회전하지 않고 상하좌우로 평행 이동</td></tr>
+    <tr><td>액터 선택 후 <kbd>F</kbd></td><td>선택한 액터에 카메라 초점을 맞춤</td></tr>
+    <tr><td><kbd>Alt</kbd> + 왼쪽 마우스 버튼 + 마우스 이동</td><td>선택한 액터의 피벗을 중심으로 카메라 회전</td></tr>
+  </table></div>
+  <div class="note">카메라 조작표는 사진이 90도 돌아가 있어서 일부 줄(특히 왼쪽 마우스 버튼 관련)을 정확히 읽지 못했습니다. 책 38쪽 표와 비교해서 확인하세요.</div>
+
+  <h3>액터 배치와 조작</h3>
+  <ol start="7">
+    <li>레벨에 액터를 배치하고 조작해 봅니다. 메인 툴바의 <b>추가</b> 아이콘 → <b>쉐이프 → 큐브</b>를 골라 레벨에 큐브 액터를 만듭니다.</li>
+    <li>큐브가 생기면 중심(피벗)에 기즈모가 나타납니다. 화살표를 드래그하면 그 축 방향으로 움직입니다.</li>
+  </ol>
+  <p>언리얼의 좌표계는 X축과 Y축이 수평 방향이고 Z축이 수직 방향입니다. 축을 중심으로 한 회전에는 이름이 있습니다.</p>
+  <ul>
+    <li>X축을 중심으로 한 회전: <b>롤(Roll)</b></li>
+    <li>Y축을 중심으로 한 회전: <b>피치(Pitch)</b></li>
+    <li>Z축을 중심으로 한 회전: <b>요(Yaw)</b></li>
+  </ul>
+  <p>액터를 조작하는 대표적인 도구는 뷰포트 툴바의 아이콘 또는 단축키입니다.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>도구</th><th>단축키</th><th>설명</th></tr>
+    <tr><td>선택</td><td><kbd>Q</kbd></td><td>액터를 선택</td></tr>
+    <tr><td>이동</td><td><kbd>W</kbd></td><td>화살표를 드래그하면 그 축 방향으로 이동. 오른쪽 숫자로 이동 단위(스냅)도 조절 가능</td></tr>
+    <tr><td>회전</td><td><kbd>E</kbd></td><td>원형 기즈모를 드래그하면 그 축을 중심으로 회전</td></tr>
+    <tr><td>스케일</td><td><kbd>R</kbd></td><td>축의 핸들을 드래그하면 해당 방향으로 커지거나 작아짐</td></tr>
+  </table></div>
+  <ol start="13">
+    <li><b>뷰 모드</b>: 레벨 뷰포트 상단의 <b>라이팅 포함</b> 드롭다운을 열어 원하는 뷰 모드를 고르면 현재 레벨을 여러 방식으로 볼 수 있습니다(예: 와이어프레임).</li>
+    <li>아웃라이너에는 현재 레벨에 배치된 모든 액터가 표시됩니다. <b>Cube</b>를 선택하면 디테일 패널의 <b>트랜스폼</b>에서 위치, 회전, 스케일 값을 직접 입력해 바꿀 수 있고, 바꾸면 뷰포트의 액터에 바로 반영됩니다.</li>
+    <li><b>플레이</b>: 메인 툴바에서 [Play] 버튼을 누르거나 <kbd>Alt</kbd>+<kbd>P</kbd>를 누르면 레벨을 실행합니다. 마우스로 시점을 바꾸고 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>로 이동할 수 있고, 종료하고 에디터로 돌아가려면 <kbd>Esc</kbd>를 누릅니다.</li>
+    <li><b>저장</b>: 메인 툴바의 [저장] 아이콘 또는 <kbd>Ctrl</kbd>+<kbd>S</kbd>. 작업 중에는 레벨을 자주 저장하는 습관을 들이는 것이 좋습니다.</li>
+  </ol>
+  <div class="note">챕터 3의 단계 번호(7~16)는 책의 번호를 따랐습니다. 4~6단계 이후 일부 번호(9~12)는 사진이 잘려 정확히 확인하지 못했습니다.</div>
+
+  <h3>참고 문서</h3>
+  <ul>
+    <li>언리얼 에디터 인터페이스: dev.epicgames.com/documentation/ko-kr/unreal-engine/unreal-editor-interface</li>
+    <li>언리얼 엔진의 뷰포트 조작법: dev.epicgames.com/documentation/ko-kr/unreal-engine/viewport-controls-in-unreal-engine</li>
+  </ul>
+
+  <footer>공부 자료 · 책 내용의 저작권은 저자와 출판사에 있습니다. 이 페이지는 직접 요약한 학습 노트입니다.</footer>
+</div>
+</body>
+</html>
